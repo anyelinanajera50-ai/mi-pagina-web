@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salvemos Nuestros Océanos</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #effaff;
+  color: #123b50;
+}
+
+header {
+  background: #063b59;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin: 10px;
+}
+
+header p {
+  font-size: 18px;
+}
+
+nav {
+  background: #087eaa;
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #b8f3ff;
+}
+
+.hero {
+  background: linear-gradient(135deg, #087eaa, #063b59);
+  color: white;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 35px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.boton {
+  display: inline-block;
+  background: #f9d66b;
+  color: #123b50;
+  padding: 13px 23px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+section {
+  padding: 45px 8%;
+  text-align: center;
+}
+
+h2 {
+  color: #087eaa;
+}
+
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 23px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #b9dce8;
+}
+
+.tarjeta .emoji {
+  font-size: 42px;
+}
+
+.tarjeta p {
+  line-height: 1.6;
+}
+
+form {
+  max-width: 600px;
+  margin: 25px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 3px 12px #b9dce8;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #9bc9d9;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background: #087eaa;
+  color: white;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #063b59;
+}
+
+.aviso {
+  background: #fff3cd;
+  color: #76520c;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#respuesta {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #e0f4e8;
+  color: #185d38;
+  display: none;
+  line-height: 1.5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #a9d0df;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #087eaa;
+  color: white;
+}
+
+footer {
+  background: #063b59;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 27px; }
+  .hero h2 { font-size: 27px; }
+  nav a {
+    display: inline-block;
+    margin: 7px;
+    font-size: 13px;
+  }
+  section { padding: 35px 5%; }
+  table { font-size: 12px; }
+  th, td { padding: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌊 Salvemos Nuestros Océanos</h1>
+  <p>¡El futuro del océano está en nuestras manos!</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#importancia">Importancia</a>
+  <a href="#contaminacion">Problemas</a>
+  <a href="#soluciones">Soluciones</a>
+  <a href="#participa">Participa</a>
+</nav>
+
+<div class="hero" id="inicio">
+  <h2>Protejamos la vida marina 💙</h2>
+  <p>
+    Los océanos son fundamentales para la vida en nuestro planeta.
+    Son hogar de miles de especies y debemos protegerlos de la
+    contaminación y la destrucción de sus ecosistemas.
+  </p>
+  <a href="#participa" class="boton">Quiero ayudar 🌎</a>
+</div>
+
+<section id="importancia">
+  <h2>🐬 ¿Por qué son importantes los océanos?</h2>
+  <div class="contenedor">
+    <div class="tarjeta">
+      <div class="emoji">🌎</div>
+      <h3>Vida en el planeta</h3>
+      <p>Son esenciales para el equilibrio de los ecosistemas y del clima.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">🐢</div>
+      <h3>Vida marina</h3>
+      <p>Son el hogar de tortugas, peces, delfines, corales y muchas especies.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">💧</div>
+      <h3>Recursos naturales</h3>
+      <p>Son parte fundamental del ciclo del agua y de nuestra vida.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contaminacion">
+  <h2>🚯 Problemas que afectan al océano</h2>
+  <div class="contenedor">
+    <div class="tarjeta">
+      <div class="emoji">🛍️</div>
+      <h3>Plásticos</h3>
+      <p>Los residuos plásticos pueden dañar a los animales marinos.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">🏭</div>
+      <h3>Desechos contaminantes</h3>
+      <p>Los residuos y sustancias contaminantes perjudican los ecosistemas.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">🎣</div>
+      <h3>Pesca no sostenible</h3>
+      <p>La sobrepesca puede reducir las poblaciones de especies marinas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="soluciones">
+  <h2>♻️ ¿Cómo podemos ayudar?</h2>
+  <div class="contenedor">
+    <div class="tarjeta">
+      <div class="emoji">♻️</div>
+      <h3>Reciclar</h3>
+      <p>Separar correctamente los residuos y reducir el uso de plásticos.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">🏖️</div>
+      <h3>Limpiar playas</h3>
+      <p>Participar en actividades de limpieza de playas y espacios naturales.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">📢</div>
+      <h3>Crear conciencia</h3>
+      <p>Compartir información y enseñar a otras personas a cuidar el mar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="participa">
+  <h2>💙 Mi compromiso con el océano</h2>
+  <p>¡Elige cómo quieres ayudar a proteger nuestros mares!</p>
+
+  <div class="aviso">
+    🚧 FUNCIÓN EN DESARROLLO 🚧<br>
+    Esta es una vista previa. Todavía no se almacenan ni envían datos.
+  </div>
+
+  <form id="formulario">
+    <label for="nombre">Tu nombre (opcional):</label>
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+    <label for="ciudad">Tu ciudad o municipio:</label>
+    <input type="text" id="ciudad" placeholder="Ej. Veracruz" required>
+
+    <label for="accion">¿Cómo quieres ayudar al océano?</label>
+    <select id="accion" required>
+      <option value="">Selecciona una acción</option>
+      <option>Reducir el uso de plásticos</option>
+      <option>Participar en limpiezas de playas</option>
+      <option>Reciclar y separar residuos</option>
+      <option>Compartir información ambiental</option>
+      <option>Proteger los animales marinos</option>
+    </select>
+
+    <label for="correo">Correo electrónico (opcional):</label>
+    <input type="email" id="correo" placeholder="ejemplo@correo.com">
+
+    <button type="submit">Vista previa de mi compromiso 🌊</button>
+
+    <div id="respuesta" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="datos">
+  <h2>📋 Planificación de los datos</h2>
+  <p>Datos que necesitaría conservar la función cuando se desarrolle:</p>
+
+  <table>
+    <tr>
+      <th>Dato</th>
+      <th>¿Para qué?</th>
+      <th>¿Obligatorio?</th>
+      <th>¿Quién lo ve?</th>
+    </tr>
+    <tr>
+      <td>Nombre</td>
+      <td>Identificar al participante</td>
+      <td>No</td>
+      <td>La persona y el sistema autorizado</td>
+    </tr>
+    <tr>
+      <td>Ciudad o municipio</td>
+      <td>Conocer dónde participa</td>
+      <td>Sí</td>
+      <td>La persona y el administrador autorizado</td>
+    </tr>
+    <tr>
+      <td>Acción elegida</td>
+      <td>Conocer su compromiso ambiental</td>
+      <td>Sí</td>
+      <td>La persona y el administrador autorizado</td>
+    </tr>
+    <tr>
+      <td>Correo electrónico</td>
+      <td>Enviar información y notificaciones</td>
+      <td>No</td>
+      <td>La persona y el sistema autorizado</td>
+    </tr>
+  </table>
+
+  <p>
+    <strong>Privacidad:</strong> En la versión futura, cada participante
+    podrá consultar sus propios datos. El administrador autorizado
+    tendrá acceso únicamente para gestionar la función.
+    El correo no será público.
+  </p>
+</section>
+
+<section id="recorrido">
+  <h2>🔄 ¿Cómo funcionará?</h2>
+  <div class="contenedor">
+    <div class="tarjeta">
+      <div class="emoji">👀</div>
+      <h3>1. Visita</h3>
+      <p>El usuario entra a la página y conoce el cuidado del océano.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">✍️</div>
+      <h3>2. Participa</h3>
+      <p>Selecciona una acción y proporciona los datos necesarios.</p>
+    </div>
+    <div class="tarjeta">
+      <div class="emoji">💙</div>
+      <h3>3. Resultado</h3>
+      <p>Recibe una confirmación visual de su compromiso.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>🌊 Salvemos Nuestros Océanos</h3>
+  <p>Pequeñas acciones pueden generar grandes cambios.</p>
+  <p>Proyecto escolar - Programación B5B</p>
+  <p>💙 ¡Cuidar el océano es cuidar nuestro futuro!</p>
+</footer>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const respuesta = document.getElementById("respuesta");
+  const nombre = document.getElementById("nombre").value.trim();
+  const accion = document.getElementById("accion").value;
+
+  respuesta.style.display = "block";
+  respuesta.textContent =
+    "¡Gracias" + (nombre ? ", " + nombre : "") +
+    "! Tu compromiso es: " + accion +
+    ". Esta función está en desarrollo. Tus datos no se enviaron ni se guardaron.";
+});
+</script>
+
+</body>
+</html>
