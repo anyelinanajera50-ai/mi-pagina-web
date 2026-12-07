@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salvemos Nuestros Océanos</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
@@ -26,14 +27,7 @@ header {
   padding: 35px 15px;
 }
 
-header h1 {
-  font-size: 36px;
-  margin: 10px;
-}
-
-header p {
-  font-size: 18px;
-}
+header h1 { font-size: 36px; }
 
 nav {
   background: #087eaa;
@@ -51,19 +45,11 @@ nav a {
   font-weight: bold;
 }
 
-nav a:hover {
-  color: #b8f3ff;
-}
-
 .hero {
-  background: linear-gradient(135deg, #087eaa, #063b59);
+  background: linear-gradient(135deg,#087eaa,#063b59);
   color: white;
   padding: 75px 20px;
   text-align: center;
-}
-
-.hero h2 {
-  font-size: 35px;
 }
 
 .hero p {
@@ -88,40 +74,30 @@ section {
   text-align: center;
 }
 
-h2 {
-  color: #087eaa;
-}
+h2 { color: #087eaa; }
 
 .contenedor {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 20px;
   margin-top: 25px;
 }
 
-.tarjeta {
+.tarjeta, form, .panel {
   background: white;
   padding: 23px;
   border-radius: 15px;
   box-shadow: 0 3px 12px #b9dce8;
 }
 
-.tarjeta .emoji {
-  font-size: 42px;
-}
+.emoji { font-size: 42px; }
 
-.tarjeta p {
-  line-height: 1.6;
-}
+.tarjeta p { line-height: 1.6; }
 
 form {
   max-width: 600px;
   margin: 25px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
   text-align: left;
-  box-shadow: 0 3px 12px #b9dce8;
 }
 
 label {
@@ -145,53 +121,53 @@ button {
   border: none;
   padding: 14px;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 15px;
   border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #063b59;
+button:hover { background: #063b59; }
+
+button.secundario {
+  background: #607d8b;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 .aviso {
-  background: #fff3cd;
-  color: #76520c;
+  background: #e0f4e8;
+  color: #185d38;
   padding: 14px;
   border-radius: 8px;
   text-align: center;
-  font-weight: bold;
-  margin-bottom: 20px;
+  margin: 15px 0;
 }
 
-#respuesta {
-  margin-top: 15px;
+#mensaje {
+  display: none;
   padding: 12px;
   border-radius: 8px;
-  background: #e0f4e8;
-  color: #185d38;
-  display: none;
+  margin-top: 15px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-th, td {
-  border: 1px solid #a9d0df;
-  padding: 12px;
+#listaRegistros {
+  max-width: 650px;
+  margin: 20px auto;
   text-align: left;
 }
 
-th {
-  background: #087eaa;
-  color: white;
+.registro {
+  background: white;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px #b9dce8;
 }
 
 footer {
@@ -203,15 +179,12 @@ footer {
 
 @media(max-width:600px) {
   header h1 { font-size: 27px; }
-  .hero h2 { font-size: 27px; }
   nav a {
     display: inline-block;
     margin: 7px;
     font-size: 13px;
   }
   section { padding: 35px 5%; }
-  table { font-size: 12px; }
-  th, td { padding: 7px; }
 }
 </style>
 </head>
@@ -229,10 +202,11 @@ footer {
   <a href="#contaminacion">Problemas</a>
   <a href="#soluciones">Soluciones</a>
   <a href="#participa">Participa</a>
+  <a href="#cuenta">Mi cuenta</a>
 </nav>
 
 <div class="hero" id="inicio">
-  <h2>Protejamos la vida marina 💙</h2>
+  <h2 style="color:white">Protejamos la vida marina 💙</h2>
   <p>
     Los océanos son fundamentales para la vida en nuestro planeta.
     Son hogar de miles de especies y debemos protegerlos de la
@@ -304,21 +278,57 @@ footer {
   </div>
 </section>
 
+<!-- REGISTRO E INICIO DE SESIÓN -->
+
+<section id="cuenta">
+  <h2>👤 Mi cuenta</h2>
+  <p>Regístrate o inicia sesión para guardar tus compromisos.</p>
+
+  <form id="formCuenta">
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" required
+      placeholder="tucorreo@ejemplo.com">
+
+    <label for="password">Contraseña:</label>
+    <input type="password" id="password" required
+      minlength="6" placeholder="Mínimo 6 caracteres">
+
+    <button type="button" id="btnRegistro">
+      Crear cuenta
+    </button>
+
+    <button type="button" id="btnLogin">
+      Iniciar sesión
+    </button>
+
+    <button type="button" id="btnSalir" class="secundario"
+      style="display:none">
+      Cerrar sesión
+    </button>
+
+    <div id="mensajeCuenta" class="aviso" style="display:none"></div>
+
+  </form>
+
+  <div id="estadoCuenta" class="aviso">
+    No has iniciado sesión.
+  </div>
+</section>
+
+<!-- FORMULARIO PARA GUARDAR DATOS -->
+
 <section id="participa">
   <h2>💙 Mi compromiso con el océano</h2>
   <p>¡Elige cómo quieres ayudar a proteger nuestros mares!</p>
 
-  <div class="aviso">
-    🚧 FUNCIÓN EN DESARROLLO 🚧<br>
-    Esta es una vista previa. Todavía no se almacenan ni envían datos.
-  </div>
-
   <form id="formulario">
+
     <label for="nombre">Tu nombre (opcional):</label>
     <input type="text" id="nombre" placeholder="Escribe tu nombre">
 
     <label for="ciudad">Tu ciudad o municipio:</label>
-    <input type="text" id="ciudad" placeholder="Ej. Veracruz" required>
+    <input type="text" id="ciudad" required placeholder="Ej. Veracruz">
 
     <label for="accion">¿Cómo quieres ayudar al océano?</label>
     <select id="accion" required>
@@ -330,79 +340,20 @@ footer {
       <option>Proteger los animales marinos</option>
     </select>
 
-    <label for="correo">Correo electrónico (opcional):</label>
-    <input type="email" id="correo" placeholder="ejemplo@correo.com">
+    <button type="submit" id="btnGuardar">
+      Guardar mi compromiso 🌊
+    </button>
 
-    <button type="submit">Vista previa de mi compromiso 🌊</button>
-
-    <div id="respuesta" role="status" aria-live="polite"></div>
+    <div id="mensaje"></div>
   </form>
-</section>
 
-<section id="datos">
-  <h2>📋 Planificación de los datos</h2>
-  <p>Datos que necesitaría conservar la función cuando se desarrolle:</p>
+  <h2>📋 Mis compromisos guardados</h2>
+  <p>Estos son los datos de tu cuenta que se han guardado.</p>
 
-  <table>
-    <tr>
-      <th>Dato</th>
-      <th>¿Para qué?</th>
-      <th>¿Obligatorio?</th>
-      <th>¿Quién lo ve?</th>
-    </tr>
-    <tr>
-      <td>Nombre</td>
-      <td>Identificar al participante</td>
-      <td>No</td>
-      <td>La persona y el sistema autorizado</td>
-    </tr>
-    <tr>
-      <td>Ciudad o municipio</td>
-      <td>Conocer dónde participa</td>
-      <td>Sí</td>
-      <td>La persona y el administrador autorizado</td>
-    </tr>
-    <tr>
-      <td>Acción elegida</td>
-      <td>Conocer su compromiso ambiental</td>
-      <td>Sí</td>
-      <td>La persona y el administrador autorizado</td>
-    </tr>
-    <tr>
-      <td>Correo electrónico</td>
-      <td>Enviar información y notificaciones</td>
-      <td>No</td>
-      <td>La persona y el sistema autorizado</td>
-    </tr>
-  </table>
-
-  <p>
-    <strong>Privacidad:</strong> En la versión futura, cada participante
-    podrá consultar sus propios datos. El administrador autorizado
-    tendrá acceso únicamente para gestionar la función.
-    El correo no será público.
-  </p>
-</section>
-
-<section id="recorrido">
-  <h2>🔄 ¿Cómo funcionará?</h2>
-  <div class="contenedor">
-    <div class="tarjeta">
-      <div class="emoji">👀</div>
-      <h3>1. Visita</h3>
-      <p>El usuario entra a la página y conoce el cuidado del océano.</p>
-    </div>
-    <div class="tarjeta">
-      <div class="emoji">✍️</div>
-      <h3>2. Participa</h3>
-      <p>Selecciona una acción y proporciona los datos necesarios.</p>
-    </div>
-    <div class="tarjeta">
-      <div class="emoji">💙</div>
-      <h3>3. Resultado</h3>
-      <p>Recibe una confirmación visual de su compromiso.</p>
-    </div>
+  <div id="listaRegistros">
+    <p>Inicia sesión para consultar tus compromisos.</p>
   </div>
+
 </section>
 
 <footer>
@@ -413,20 +364,304 @@ footer {
 </footer>
 
 <script>
-document.getElementById("formulario").addEventListener("submit", function(e) {
+
+// =====================================
+// 1. CONEXIÓN CON SUPABASE
+// =====================================
+
+const SUPABASE_URL = "PEGA_AQUI_TU_URL";
+const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// =====================================
+// 2. ELEMENTOS DE LA PÁGINA
+// =====================================
+
+const formCuenta = document.getElementById("formCuenta");
+const form = document.getElementById("formulario");
+
+const mensaje = document.getElementById("mensaje");
+const mensajeCuenta = document.getElementById("mensajeCuenta");
+const estadoCuenta = document.getElementById("estadoCuenta");
+
+const btnRegistro = document.getElementById("btnRegistro");
+const btnLogin = document.getElementById("btnLogin");
+const btnSalir = document.getElementById("btnSalir");
+const btnGuardar = document.getElementById("btnGuardar");
+
+const listaRegistros = document.getElementById("listaRegistros");
+
+let usuarioActual = null;
+
+// =====================================
+// 3. MOSTRAR MENSAJES
+// =====================================
+
+function mostrarMensaje(elemento, texto, error = false) {
+  elemento.style.display = "block";
+  elemento.textContent = texto;
+  elemento.style.background = error ? "#ffe0e0" : "#e0f4e8";
+  elemento.style.color = error ? "#9b1c1c" : "#185d38";
+}
+
+// =====================================
+// 4. REGISTRAR USUARIO
+// =====================================
+
+btnRegistro.addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!formCuenta.reportValidity()) return;
+
+  btnRegistro.disabled = true;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      mostrarMensaje(mensajeCuenta, "¡Cuenta creada correctamente! Ya puedes guardar tus compromisos.");
+      await actualizarSesion(data.session);
+    } else {
+      mostrarMensaje(mensajeCuenta, "Cuenta creada. Revisa tu correo si Supabase solicita confirmar tu registro. Después inicia sesión.");
+    }
+
+  } catch (error) {
+    mostrarMensaje(mensajeCuenta, error.message, true);
+  } finally {
+    btnRegistro.disabled = false;
+  }
+});
+
+// =====================================
+// 5. INICIAR SESIÓN
+// =====================================
+
+btnLogin.addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!formCuenta.reportValidity()) return;
+
+  btnLogin.disabled = true;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    mostrarMensaje(mensajeCuenta, "¡Bienvenido! Has iniciado sesión correctamente.");
+
+    await actualizarSesion(data.session);
+
+  } catch (error) {
+    mostrarMensaje(mensajeCuenta, error.message, true);
+  } finally {
+    btnLogin.disabled = false;
+  }
+});
+
+// =====================================
+// 6. ACTUALIZAR SESIÓN
+// =====================================
+
+async function actualizarSesion(session) {
+
+  usuarioActual = session?.user || null;
+
+  if (usuarioActual) {
+
+    estadoCuenta.textContent =
+      "Sesión iniciada: " + usuarioActual.email;
+
+    btnRegistro.style.display = "none";
+    btnLogin.style.display = "none";
+    btnSalir.style.display = "block";
+
+    await consultarRegistros();
+
+  } else {
+
+    estadoCuenta.textContent = "No has iniciado sesión.";
+
+    btnRegistro.style.display = "block";
+    btnLogin.style.display = "block";
+    btnSalir.style.display = "none";
+
+    listaRegistros.textContent =
+      "Inicia sesión para consultar tus compromisos.";
+  }
+}
+
+// =====================================
+// 7. CERRAR SESIÓN
+// =====================================
+
+btnSalir.addEventListener("click", async () => {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    mostrarMensaje(mensajeCuenta, error.message, true);
+    return;
+  }
+
+  usuarioActual = null;
+  await actualizarSesion(null);
+
+  mostrarMensaje(mensajeCuenta, "Sesión cerrada correctamente.");
+});
+
+// =====================================
+// 8. GUARDAR COMPROMISO EN SUPABASE
+// =====================================
+
+form.addEventListener("submit", async (e) => {
+
   e.preventDefault();
 
-  const respuesta = document.getElementById("respuesta");
+  if (!usuarioActual) {
+    mostrarMensaje(mensaje, "Primero debes iniciar sesión.", true);
+    return;
+  }
+
   const nombre = document.getElementById("nombre").value.trim();
+  const ciudad = document.getElementById("ciudad").value.trim();
   const accion = document.getElementById("accion").value;
 
-  respuesta.style.display = "block";
-  respuesta.textContent =
-    "¡Gracias" + (nombre ? ", " + nombre : "") +
-    "! Tu compromiso es: " + accion +
-    ". Esta función está en desarrollo. Tus datos no se enviaron ni se guardaron.";
+  if (!ciudad || !accion) {
+    mostrarMensaje(mensaje, "Completa los campos obligatorios.", true);
+    return;
+  }
+
+  btnGuardar.disabled = true;
+
+  try {
+
+    const { error } = await supabaseClient
+      .from("compromisos")
+      .insert({
+        user_id: usuarioActual.id,
+        nombre: nombre || null,
+        ciudad: ciudad,
+        accion: accion
+      });
+
+    if (error) throw error;
+
+    mostrarMensaje(mensaje, "¡Excelente! Tu compromiso se guardó correctamente en Supabase. 💙");
+
+    form.reset();
+
+    await consultarRegistros();
+
+  } catch (error) {
+
+    mostrarMensaje(mensaje, "Error al guardar: " + error.message, true);
+
+  } finally {
+    btnGuardar.disabled = false;
+  }
 });
+
+// =====================================
+// 9. CONSULTAR LOS DATOS GUARDADOS
+// =====================================
+
+async function consultarRegistros() {
+
+  if (!usuarioActual) return;
+
+  listaRegistros.textContent = "Cargando tus compromisos...";
+
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("compromisos")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    listaRegistros.replaceChildren();
+
+    if (!data || data.length === 0) {
+      listaRegistros.textContent = "Todavía no tienes compromisos guardados.";
+      return;
+    }
+
+    data.forEach((registro) => {
+
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "registro";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = "💙 " + registro.accion;
+
+      const nombre = document.createElement("p");
+      nombre.textContent = "Nombre: " + (registro.nombre || "No especificado");
+
+      const ciudad = document.createElement("p");
+      ciudad.textContent = "Ciudad: " + registro.ciudad;
+
+      const fecha = document.createElement("small");
+      fecha.textContent = "Guardado: " +
+        new Date(registro.created_at).toLocaleString("es-MX");
+
+      tarjeta.append(titulo, nombre, ciudad, fecha);
+      listaRegistros.appendChild(tarjeta);
+
+    });
+
+  } catch (error) {
+
+    listaRegistros.textContent =
+      "No se pudieron consultar los datos: " + error.message;
+
+  }
+}
+
+// =====================================
+// 10. RECUPERAR SESIÓN AL RECARGAR
+// =====================================
+
+async function iniciarAplicacion() {
+
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    mostrarMensaje(mensajeCuenta, error.message, true);
+    return;
+  }
+
+  await actualizarSesion(data.session);
+}
+
+iniciarAplicacion();
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "TOKEN_REFRESHED") {
+    actualizarSesion(session);
+  }
+});
+
 </script>
 
 </body>
 </html>
+
+
