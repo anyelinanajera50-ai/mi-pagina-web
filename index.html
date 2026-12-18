@@ -351,10 +351,9 @@ footer {
   <p>Estos son los datos de tu cuenta que se han guardado.</p>
 
   <div id="listaRegistros">
-    <p>Inicia sesión para consultar tus compromisos.</p>
-  </div>
+const SUPABASE_URL = "https://iqgeqheufprnmtglctji.supabase.co";
+const SUPABASE_KEY = "TU_CLAVE_PUBLICA_AQUI";  
 
-</section>
 
 <footer>
   <h3>🌊 Salvemos Nuestros Océanos</h3>
@@ -560,7 +559,11 @@ form.addEventListener("submit", async (e) => {
         ciudad: ciudad,
         accion: accion
       });
-
+const { data, error } = await supabaseClient
+  .from("compromisos")
+  .select("*")
+  .eq("user_id", usuarioActual.id)
+  .order("created_at", { ascending: false });
     if (error) throw error;
 
     mostrarMensaje(mensaje, "¡Excelente! Tu compromiso se guardó correctamente en Supabase. 💙");
